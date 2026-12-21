@@ -123,7 +123,7 @@ CModelXFrame::~CModelXFrame()
 	SAFE_DELETE_ARRAY(mpName);
 	if (mpMesh != nullptr)
 	{
-		SAFE_DELETE_ARRAY(mpMesh);
+		delete mpMesh;
 	}
 	
 }
@@ -253,6 +253,9 @@ void CMesh::Init(CModelX* model) {
 	}
 #ifdef _DEBUG
 	printf("VertexNum;%i\n", mVertexNum);
+	for (int i = 0; i < mVertexNum; i++) {
+		printf("%f %f %f \n", mpVertex[i].X(), mpVertex[i].Y(), mpVertex[i].Z());
+	}
 #endif
 }
 
