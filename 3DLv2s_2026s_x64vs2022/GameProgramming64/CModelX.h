@@ -25,6 +25,7 @@ public:
 	//単語の取り出し
 	char* GetToken();
 	char* Token();
+	void Render();
 private:
 	std::vector<CModelXFrame*> mFrame;  //フレームの配列
 	char* mpPointer;	//読み込み位置
@@ -47,6 +48,7 @@ public:
 	~CModelXFrame();
 	//要素数の取得
 	int Size();
+	void Render();
 private:
 	std::vector<CModelXFrame*> mChild;  //子フレームの配列
 	CMatrix mTransformMatrix;  //変換行列
@@ -63,6 +65,7 @@ public:
 	~CMesh();
 	//読み込み処理
 	void Init(CModelX* model);
+	void Render();
 private:
 	int mVertexNum;	//頂点数
 	CVector* mpVertex;	//頂点データ
